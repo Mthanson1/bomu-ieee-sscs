@@ -6,17 +6,20 @@
 #
 # From the host:
 #   docker exec iic-osic-tools_xvnc_uid_1000 bash -lc \
-#     'cd /foss/designs/BoMu-tt-sky130a && verify/drc.sh'
+#     'cd /foss/designs/BoMu-tt-sky130a && verify/drc.sh [CELL|--tt]'
+# CELL arg selects the cell (default "bomu"); "--tt" is shorthand for "bomu_tt".
 #
 set -e
 # Force sky130A: the container defaults PDK=ihp-sg13g2, which a ':=' default
 # would NOT override. This design is sky130A.
 export PDK=sky130A
+case "${1:-}" in --tt) CELL=bomu_tt ;; "") CELL=bomu ;; *) CELL="$1" ;; esac
+export CELL
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-GDS="tapeout/bomu.gds"
-TOP="bomu"
-RDB="$ROOT/verify/bomu_drc.lyrdb"
+GDS="tapeout/$CELL.gds"
+TOP="$CELL"
+RDB="$ROOT/verify/${CELL}_drc.lyrdb"
 
 [ -s "$GDS" ] || { echo "ERROR: $GDS not found -- run verify/write_gds.sh first" >&2; exit 1; }
 

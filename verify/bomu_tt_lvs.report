@@ -1,0 +1,82 @@
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8_lvt and Circuit 2 cell sky130_fd_pr__nfet_01v8_lvt are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8_lvt     |Circuit 2: sky130_fd_pr__nfet_01v8_lvt     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8_lvt and sky130_fd_pr__nfet_01v8_lvt are equivalent.
+
+Circuit 1 cell sky130_fd_pr__res_high_po_5p73 and Circuit 2 cell sky130_fd_pr__res_high_po_5p73 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_5p73 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_5p73 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__res_high_po_5p73  |Circuit 2: sky130_fd_pr__res_high_po_5p73  
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__res_high_po_5p73 and sky130_fd_pr__res_high_po_5p73 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+Flattening unmatched subcell unit_nch_dum in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_lvt_SGEXM9 in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell unit_nch in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_lvt_3APHRT in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__res_high_po_5p73_NZ96RV in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_C4LZNB in circuit bomu_tt (0)(9 instances)
+
+Class bomu_tt (0):  Merged 25 parallel devices.
+Class bomu_tt (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: bomu_tt                         |Circuit 2: bomu_tt                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8_lvt (20->3)        |sky130_fd_pr__nfet_01v8_lvt (6->3)         
+sky130_fd_pr__res_high_po_5p73 (4->3)      |sky130_fd_pr__res_high_po_5p73 (4->3)      
+sky130_fd_pr__nfet_01v8 (9->2)             |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bomu_tt                         |Circuit 2: bomu_tt                         
+-------------------------------------------|-------------------------------------------
+nbias                                      |nbias                                      
+vinp                                       |vinp                                       
+vinn                                       |vinn                                       
+VDD                                        |VDD                                        
+voutn                                      |voutn                                      
+voutp                                      |voutp                                      
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bomu_tt and bomu_tt are equivalent.
+
+Final result: Circuits match uniquely.
+.
