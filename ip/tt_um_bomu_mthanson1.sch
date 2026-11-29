@@ -5,7 +5,7 @@ V {}
 S {}
 F {}
 E {}
-T {BoMu Tiny Tapeout arrangement-Y top: bomu_y core + 1.8V->1.2V dropper R_B,} 110 -570 0 0 0.3 0.3 {}
+T {BoMu Tiny Tapeout arrangement-Y top: bomu_tt core + 1.8V->1.2V dropper R_B,} 110 -570 0 0 0.3 0.3 {}
 T {1.8V-referenced mirror R_bias, 10k input isolation Rs, i_trim=nbias on ua4.} 110 -550 0 0 0.3 0.3 {}
 T {Port/pad map: 
 ua0=vinp 
@@ -45,7 +45,7 @@ N 675 -270 690 -270 {lab=VGND}
 N 790 -315 790 -300 {lab=VGND}
 N 790 -240 790 -225 {lab=VGND}
 N 755 -270 770 -270 {lab=VGND}
-C {bomu_y.sym} 300 -300 0 0 {name=x1}
+C {bomu_tt.sym} 300 -300 0 0 {name=x1}
 C {sky130_fd_pr/res_high_po_5p73.sym} 320 -420 0 0 {name=RB
 L=3.45
 model=res_high_po_5p73
