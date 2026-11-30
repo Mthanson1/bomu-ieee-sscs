@@ -2,9 +2,9 @@
 
 .subckt sky130_fd_pr__nfet_01v8_lvt_SGEXM9 D S G VSUBS
 X0 S G D VSUBS sky130_fd_pr__nfet_01v8_lvt ad=2.9 pd=20.58 as=2.9 ps=20.58 w=10 l=0.15
-C0 D G 0.17554f
+C0 D S 1.64937f
 C1 S G 0.17554f
-C2 S D 1.64937f
+C2 D G 0.17554f
 C3 S VSUBS 0.80237f
 C4 D VSUBS 0.80237f
 C5 G VSUBS 0.32396f
@@ -21,15 +21,15 @@ X0 a_159_n1000# G S3 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=3.1 pd=20.62 as=1.65 p
 X1 S3 G D2 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=1.65 pd=10.33 as=1.65 ps=10.33 w=10 l=0.15
 X2 S1 G D0 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=1.65 pd=10.33 as=3.1 ps=20.62 w=10 l=0.15
 X3 D2 G S1 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=1.65 pd=10.33 as=1.65 ps=10.33 w=10 l=0.15
-C0 S1 D0 1.53355f
-C1 G a_159_n1000# 0.1794f
-C2 S3 a_159_n1000# 1.53355f
-C3 D2 S1 1.53355f
-C4 S3 G 0.3588f
-C5 D0 G 0.1794f
-C6 S1 G 0.3588f
-C7 D2 G 0.3588f
-C8 S3 D2 1.53355f
+C0 S3 D2 1.53355f
+C1 S1 D0 1.53355f
+C2 G D0 0.1794f
+C3 G S1 0.3588f
+C4 G a_159_n1000# 0.1794f
+C5 D2 S1 1.53355f
+C6 G D2 0.3588f
+C7 G S3 0.3588f
+C8 S3 a_159_n1000# 1.53355f
 C9 D0 VSUBS 0.80002f
 C10 G VSUBS 1.03156f
 C11 a_159_n1000# VSUBS 0.80002f
@@ -56,9 +56,9 @@ C2 R1 VSUBS 1.67155f
 X0 S.t0 G D.t0 VSUBS sky130_fd_pr__nfet_01v8 ad=2.9 pd=20.58 as=2.9 ps=20.58 w=10 l=0.5
 R0 S S.t0 1.7405
 R1 D D.t0 1.7405
-C0 D G 0.40088f
-C1 S G 0.40088f
-C2 S D 0.92647f
+C0 S D 0.92647f
+C1 D G 0.40088f
+C2 S G 0.40088f
 C3 S VSUBS 1.6968f
 C4 D VSUBS 1.6968f
 C5 G VSUBS 0.40961f
@@ -179,22 +179,22 @@ R75 VSS.n2 VSS.n0 4.91647
 R76 VSS.n20 VSS.n1 4.91647
 R77 VSS.n14 VSS.n1 4.91647
 C0 nbias voutp 0.00392f
-C1 vinp nbias 0.03639f
-C2 vinp voutp 0.08077f
-C3 nbias vinn 0.03639f
-C4 voutp vinn 0.13178f
-C5 VDD voutp 0.67077f
-C6 vinp vinn 1.69727f
-C7 voutn sky130_fd_pr__nfet_01v8_C4LZNB_8/D 3.69633f
-C8 voutn nbias 0.00385f
-C9 voutn voutp 5.40113f
-C10 vinp voutn 0.13645f
-C11 sky130_fd_pr__nfet_01v8_C4LZNB_8/D nbias 1.52474f
-C12 sky130_fd_pr__nfet_01v8_C4LZNB_8/D voutp 3.36171f
-C13 voutn vinn 0.08589f
-C14 voutn VDD 0.77657f
-C15 vinp sky130_fd_pr__nfet_01v8_C4LZNB_8/D 0.71369f
-C16 sky130_fd_pr__nfet_01v8_C4LZNB_8/D vinn 0.73903f
+C1 vinp voutp 0.08077f
+C2 nbias vinp 0.03639f
+C3 sky130_fd_pr__nfet_01v8_C4LZNB_8/D voutn 3.69633f
+C4 sky130_fd_pr__nfet_01v8_C4LZNB_8/D vinn 0.73903f
+C5 voutn vinn 0.08589f
+C6 sky130_fd_pr__nfet_01v8_C4LZNB_8/D voutp 3.36171f
+C7 voutn voutp 5.40113f
+C8 voutp vinn 0.13178f
+C9 voutn VDD 0.77657f
+C10 sky130_fd_pr__nfet_01v8_C4LZNB_8/D nbias 1.52474f
+C11 nbias voutn 0.00385f
+C12 nbias vinn 0.03639f
+C13 sky130_fd_pr__nfet_01v8_C4LZNB_8/D vinp 0.71369f
+C14 voutn vinp 0.13645f
+C15 vinp vinn 1.69727f
+C16 VDD voutp 0.67077f
 C17 sky130_fd_pr__nfet_01v8_C4LZNB_8/D VSS 12.06123f
 C18 nbias VSS 2.91635f
 C19 VDD VSS 2.06478f

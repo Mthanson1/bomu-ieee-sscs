@@ -1,0 +1,385 @@
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8_lvt and Circuit 2 cell sky130_fd_pr__nfet_01v8_lvt are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8_lvt is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8_lvt     |Circuit 2: sky130_fd_pr__nfet_01v8_lvt     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8_lvt and sky130_fd_pr__nfet_01v8_lvt are equivalent.
+
+Circuit 1 cell sky130_fd_pr__res_high_po_5p73 and Circuit 2 cell sky130_fd_pr__res_high_po_5p73 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_5p73 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_5p73 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__res_high_po_5p73  |Circuit 2: sky130_fd_pr__res_high_po_5p73  
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__res_high_po_5p73 and sky130_fd_pr__res_high_po_5p73 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__res_high_po_2p85 and Circuit 2 cell sky130_fd_pr__res_high_po_2p85 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_2p85 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__res_high_po_2p85 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__res_high_po_2p85  |Circuit 2: sky130_fd_pr__res_high_po_2p85  
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__res_high_po_2p85 and sky130_fd_pr__res_high_po_2p85 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__res_xhigh_po_0p69 and Circuit 2 cell sky130_fd_pr__res_xhigh_po_0p69 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__res_xhigh_po_0p69 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__res_xhigh_po_0p69 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__res_xhigh_po_0p69 |Circuit 2: sky130_fd_pr__res_xhigh_po_0p69 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__res_xhigh_po_0p69 and sky130_fd_pr__res_xhigh_po_0p69 are equivalent.
+Flattening unmatched subcell unit_nch in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_lvt_3APHRT in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell unit_nch_dum in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_lvt_SGEXM9 in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__res_high_po_5p73_NZ96RV in circuit bomu_tt (0)(4 instances)
+Flattening unmatched subcell sky130_fd_pr__nfet_01v8_C4LZNB in circuit bomu_tt (0)(9 instances)
+
+Cell bomu_tt (0) disconnected node: a_533_n3000#
+Class bomu_tt (0):  Merged 25 parallel devices.
+Class bomu_tt (1):  Merged 1 parallel devices.
+Cell bomu_tt (0) disconnected node: a_533_n3000#
+Subcircuit summary:
+Circuit 1: bomu_tt                         |Circuit 2: bomu_tt                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8_lvt (20->3)        |sky130_fd_pr__nfet_01v8_lvt (6->3)         
+sky130_fd_pr__res_high_po_5p73 (4->3)      |sky130_fd_pr__res_high_po_5p73 (4->3)      
+sky130_fd_pr__nfet_01v8 (9->2)             |sky130_fd_pr__nfet_01v8 (2)                
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely with port errors.
+
+Subcircuit pins:
+Circuit 1: bomu_tt                         |Circuit 2: bomu_tt                         
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+nbias                                      |nbias                                      
+vinp                                       |vinp                                       
+vinn                                       |vinn                                       
+VDD                                        |VDD                                        
+voutn                                      |voutn                                      
+voutp                                      |voutp                                      
+a_533_n3000#                               |(no matching pin)                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bomu_tt and bomu_tt are equivalent.
+Flattening unmatched subcell sky130_fd_pr__res_high_po_2p85_CF5QYE in circuit tt_um_bomu_mthanson1 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_xhigh_po_0p69_TLU9KM in circuit tt_um_bomu_mthanson1 (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__res_high_po_5p73_WNSMKY in circuit tt_um_bomu_mthanson1 (0)(1 instance)
+
+Cell tt_um_bomu_mthanson1 (0) disconnected node: clk
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ena
+Cell tt_um_bomu_mthanson1 (0) disconnected node: rst_n
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: clk
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ena
+Cell tt_um_bomu_mthanson1 (1) disconnected node: rst_n
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[7]
+Class tt_um_bomu_mthanson1 (0):  Merged 3 parallel devices.
+Class tt_um_bomu_mthanson1 (1):  Merged 2 parallel devices.
+Cell tt_um_bomu_mthanson1 (0) disconnected node: clk
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ena
+Cell tt_um_bomu_mthanson1 (0) disconnected node: rst_n
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ua[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: ui_in[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_in[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_oe[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uio_out[7]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[0]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[1]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[2]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[3]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[4]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[5]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[6]
+Cell tt_um_bomu_mthanson1 (0) disconnected node: uo_out[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ua[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: clk
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ena
+Cell tt_um_bomu_mthanson1 (1) disconnected node: rst_n
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: ui_in[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_in[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_oe[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uio_out[7]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[0]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[1]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[2]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[3]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[4]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[5]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[6]
+Cell tt_um_bomu_mthanson1 (1) disconnected node: uo_out[7]
+Subcircuit summary:
+Circuit 1: tt_um_bomu_mthanson1            |Circuit 2: tt_um_bomu_mthanson1            
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__res_high_po_2p85 (3->2)      |sky130_fd_pr__res_high_po_2p85 (3->2)      
+bomu_tt (1)                                |bomu_tt (1)                                
+sky130_fd_pr__res_xhigh_po_0p69 (2)        |sky130_fd_pr__res_xhigh_po_0p69 (2)        
+sky130_fd_pr__res_high_po_5p73 (4->2)      |sky130_fd_pr__res_high_po_5p73 (6->2)      
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely with property errors.
+sky130_fd_pr__res_high_po_5p73_WNSMKY:RB/sky130_fd_pr__res_high_po_5p73:0 vs. sky130_fd_pr__res_high_po_5p73:RB:
+ l circuit1: 8.21   circuit2: 3.45   (delta=81.6%, cutoff=1%)
+sky130_fd_pr__res_high_po_5p73_WNSMKY:RB/sky130_fd_pr__res_high_po_5p73:1 vs. sky130_fd_pr__res_high_po_5p73:RBdum1:
+ l circuit1: 8.21   circuit2: 3.45   (delta=81.6%, cutoff=1%)
+ M circuit1: 2   circuit2: 4   (delta=2, cutoff=0)
+sky130_fd_pr__res_xhigh_po_0p69_TLU9KM:RIN/sky130_fd_pr__res_xhigh_po_0p69:1 vs. sky130_fd_pr__res_xhigh_po_0p69:RINP:
+ l circuit1: 3.26   circuit2: 3.45   (delta=5.66%, cutoff=1%)
+sky130_fd_pr__res_xhigh_po_0p69_TLU9KM:RIN/sky130_fd_pr__res_xhigh_po_0p69:0 vs. sky130_fd_pr__res_xhigh_po_0p69:RINN:
+ l circuit1: 3.26   circuit2: 3.45   (delta=5.66%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: tt_um_bomu_mthanson1            |Circuit 2: tt_um_bomu_mthanson1            
+-------------------------------------------|-------------------------------------------
+ua[1]                                      |ua[0] **Mismatch**                         
+ua[0]                                      |ua[1] **Mismatch**                         
+ua[3]                                      |ua[3]                                      
+ua[4]                                      |ua[4]                                      
+ua[2]                                      |ua[2]                                      
+VPWR                                       |VPWR                                       
+VGND                                       |VGND                                       
+clk                                        |clk                                        
+ena                                        |ena                                        
+rst_n                                      |rst_n                                      
+ua[5]                                      |ua[5]                                      
+ua[6]                                      |ua[6]                                      
+ua[7]                                      |ua[7]                                      
+ui_in[0]                                   |ui_in[0]                                   
+ui_in[1]                                   |ui_in[1]                                   
+ui_in[2]                                   |ui_in[2]                                   
+ui_in[3]                                   |ui_in[3]                                   
+ui_in[4]                                   |ui_in[4]                                   
+ui_in[5]                                   |ui_in[5]                                   
+ui_in[6]                                   |ui_in[6]                                   
+ui_in[7]                                   |ui_in[7]                                   
+uio_in[0]                                  |uio_in[0]                                  
+uio_in[1]                                  |uio_in[1]                                  
+uio_in[2]                                  |uio_in[2]                                  
+uio_in[3]                                  |uio_in[3]                                  
+uio_in[4]                                  |uio_in[4]                                  
+uio_in[5]                                  |uio_in[5]                                  
+uio_in[6]                                  |uio_in[6]                                  
+uio_in[7]                                  |uio_in[7]                                  
+uio_oe[0]                                  |uio_oe[0]                                  
+uio_oe[1]                                  |uio_oe[1]                                  
+uio_oe[2]                                  |uio_oe[2]                                  
+uio_oe[3]                                  |uio_oe[3]                                  
+uio_oe[4]                                  |uio_oe[4]                                  
+uio_oe[5]                                  |uio_oe[5]                                  
+uio_oe[6]                                  |uio_oe[6]                                  
+uio_oe[7]                                  |uio_oe[7]                                  
+uio_out[0]                                 |uio_out[0]                                 
+uio_out[1]                                 |uio_out[1]                                 
+uio_out[2]                                 |uio_out[2]                                 
+uio_out[3]                                 |uio_out[3]                                 
+uio_out[4]                                 |uio_out[4]                                 
+uio_out[5]                                 |uio_out[5]                                 
+uio_out[6]                                 |uio_out[6]                                 
+uio_out[7]                                 |uio_out[7]                                 
+uo_out[0]                                  |uo_out[0]                                  
+uo_out[1]                                  |uo_out[1]                                  
+uo_out[2]                                  |uo_out[2]                                  
+uo_out[3]                                  |uo_out[3]                                  
+uo_out[4]                                  |uo_out[4]                                  
+uo_out[5]                                  |uo_out[5]                                  
+uo_out[6]                                  |uo_out[6]                                  
+uo_out[7]                                  |uo_out[7]                                  
+---------------------------------------------------------------------------------------
+Cell pin lists for tt_um_bomu_mthanson1 and tt_um_bomu_mthanson1 altered to match.
+Device classes tt_um_bomu_mthanson1 and tt_um_bomu_mthanson1 are equivalent.
+
+Final result: Top level cell failed pin matching.
+
+The following cells had property errors:
+ tt_um_bomu_mthanson1

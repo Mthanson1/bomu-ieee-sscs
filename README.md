@@ -70,3 +70,17 @@ Sizing and PVT scripts run standalone with ngspice, e.g. `python sim/corners.py 
 
 Signed off on 2026-08-25 (see [`tapeout/SIGNOFF.md`](tapeout/SIGNOFF.md)):
 LVS *circuits match uniquely*, DRC clean (Magic + KLayout `sky130A_mr`).
+
+## Tiny Tapeout tapeout (ttsky26e)
+
+The signed-off core was adapted for a TinyTapeout analog shuttle as `bomu_tt`
+(internal reference `Rref` removed, tail-mirror node `nbias` exposed) and wrapped
+in a 1×2 tile, `tt_um_bomu_mthanson1`: the amp's 1.2 V rail is derived on-chip
+from TT's 1.8 V via a series poly dropper `R_B` (mirror re-referenced through
+`R_bias`), an `i_trim` pad trims the bias current at `nbias`, and 10 kΩ series
+input resistors isolate the pads. The tile is Magic + KLayout (`sky130A_mr`)
+DRC-clean, passes TinyTapeout precheck, and netgen LVS matches uniquely. A
+parasitic-extracted (RCX) AC re-sim of the integrated subcell holds the spec with
+margin: **$A_{v0}$ = 10.27 dB** and **$f_{-3\mathrm{dB}}$ = 163 MHz** (targets
+10 dB / 150 MHz) — the layout parasitics leave both targets met. Submitted for
+fabrication on the ttsky26e shuttle.

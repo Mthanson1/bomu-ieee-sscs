@@ -2,4 +2,6 @@
 # Loads the sky130A PDK xschem setup (symbols, models, netlisting rules).
 # Add project-specific xschem overrides below the source line.
 source $env(PDK_ROOT)/sky130A/libs.tech/xschem/xschemrc
+# Make local IP symbols (e.g. bomu_tt.sym) resolvable for hierarchical netlist/LVS
+append XSCHEM_LIBRARY_PATH :/foss/designs/BoMu-tt-sky130a/ip
 set netlist_dir /foss/designs/BoMu-tt-sky130a/sim

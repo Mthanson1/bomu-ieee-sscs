@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795925432
+timestamp 1795966278
 << pwell >>
 rect 294 5040 4560 5080
 rect 294 4940 334 5040
@@ -683,4 +683,5 @@ rlabel metal1 1980 -3192 2156 -3130 0 VSS
 port 6 s
 rlabel metal1 308 -654 342 -622 0 nbias
 port 7 nsew
+rlabel pwell 2000 2000 2100 2100 0 VSS
 << end >>

@@ -1,0 +1,80 @@
+* tb_supply.spice -- arrangement-Y supply/bias check for the Tiny Tapeout BoMu port
+* Run inside IIC-OSIC-TOOLS (PDK=sky130A):  ngspice sim/tb_supply.spice
+*
+* Verifies the TT supply adaptation of the signed-off W=80 core:
+*   - series dropper R_B turns the 1.8 V TT rail (VPWR) into the amp's 1.2 V VDD
+*   - the tail-mirror reference (R_bias) is RE-REFERENCED to 1.8 V (not the 1.2 V node)
+*   - a dedicated i_trim current injected at nbias trims the tail current (+/-~20%)
+*   - 10 kohm series input resistors (bench-test isolation)
+* The diff pair / RD / mirror devices are IDENTICAL to the signoff; only the
+* supply/reference wiring changes. Target: VDD~1.2 V, Itail~2.28 mA.
+*
+* Values below are ideal R starting points for value-finding. For the corner/tolerance
+* run, swap R_B -> res_high_po_5p73 L~3.42 and R_bias -> res_high_po_2p85, and sweep the
+* .lib corner (tt -> ss/ff/sf/fs) and .temp. R_B and R_bias track (same poly) -> the 0.6 V
+* drop is set by their RATIO, so absolute poly tolerance largely cancels; i_trim nulls the rest.
+
+.lib $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+
+.param VPWR  = 1.8
+.param RB    = 263      ; dropper:  VDD = 1.8 - Itail*RB,  0.6 V @ 2.28 mA
+.param RBIAS = 2.0k     ; mirror ref from 1.8 V. VALUE-FOUND (tb_supply_find/corners):
+*                         2.0k -> VDD=1.199V, Itail=2.285mA @ tt/27C. (3.9k was wrong: gave 1.39V.)
+.param ITRIM = 0        ; trim current at nbias (see sign note below)
+.param VICM  = 0.90     ; input common-mode at the pads (match the signoff input CM)
+
+* ---- TT rail + input drive (pad side) ----
+Vpwr VPWR 0 {VPWR}
+Vcm  vcm  0 {VICM}
+Vdp  pip  vcm 0 ac  0.5
+Vdn  pin  vcm 0 ac -0.5
+
+* ---- 10k series input resistors: pad -> gate ----
+Rinp pip vinp 10k
+Rinn pin vinn 10k
+
+* ---- series dropper 1.8 V -> 1.2 V (0V ammeter in series to read Itail) ----
+* Real device: res_high_po_5p73 L=3.45 (R_B~263). Ideal {RB} kept for the DC math note.
+Vmeas VPWR vdtop 0
+XRB  vdtop vdd 0 sky130_fd_pr__res_high_po_5p73 L=3.45 mult=1
+* RBdrop vdtop vdd {RB}   ;# ideal equivalent (263 ohm)
+
+* ---- load resistors (signed-off res_high_po_5p73 L=3.17, ~243 ohm) ----
+XRD1 voutn vdd 0 sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+XRD2 voutp vdd 0 sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+
+* ---- diff pair (signed-off nfet_01v8_lvt W=80 L=0.15 nf=8) ----
+XM1 voutn vinp vtail 0 sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+XM2 voutp vinn vtail 0 sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+
+* ---- tail mirror (8:1) referenced from 1.8 V ----
+* Real device: res_high_po_2p85 L=16.5 (R_bias~2.0k). Ideal {RBIAS} kept as a note.
+XRBIAS VPWR nbias 0 sky130_fd_pr__res_high_po_2p85 L=16.5 mult=1
+* Rbias VPWR nbias {RBIAS}   ;# ideal equivalent (2.0 kohm)
+XM4  nbias nbias 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=10 nf=1
+XM3  vtail nbias 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=80 nf=8
+
+* ---- dedicated trim: current source on nbias (ua[4] = i_trim) ----
+* Itrim nbias 0: positive ITRIM pulls current OUT of nbias -> lowers Iref -> raises VDD.
+* (Sign is cosmetic; the .dc sweep below shows the actual slope.)
+Itrim nbias 0 dc {ITRIM}
+
+* ---- pad loads ----
+CLp voutp 0 5p
+CLn voutn 0 5p
+
+.control
+op
+let itail  = i(vmeas)                      ; current through the dropper = tail current
+let voutcm = (v(voutp)+v(voutn))/2
+print v(vdd) v(vtail) v(nbias) voutcm itail
+echo "--- expect: v(vdd) ~ 1.20 V,  itail ~ 2.28 mA (tt/27C) ---"
+
+* trim authority: VDD vs injected trim current. ss/ff spread (VDD 1.11..1.29 at
+* ITRIM=0) needs ~+/-150uA to fully null to 1.2V; slope ~0.7mV/uA.
+dc Itrim -150u 150u 10u
+print v(vdd)
+* batch-friendly dump:  wrdata trim.dat v(vdd)
+.endc
+.end

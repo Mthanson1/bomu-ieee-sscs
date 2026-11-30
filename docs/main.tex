@@ -853,6 +853,79 @@ The signed-off GDS and the LVS/DRC reports are archived under \texttt{tapeout/} 
 \texttt{verify/run\_lvs.sh} and \texttt{verify/drc.sh}, and the post-layout corner
 sweep is \texttt{sim/corners.py pex rcx}.
 
+\section{TinyTapeout Integration and Silicon Realization}
+\label{sec:tapeout}
+The signed-off \texttt{bomu} core was carried onto the open-source \emph{TinyTapeout}
+\texttt{ttsky26e} shuttle. TinyTapeout supplies only \texttt{VGND} ($0$V) and
+\texttt{VDPWR} ($1.8$V), whereas the amplifier is specified at a $1.2$V rail, so the
+integration derives the core rail \emph{on-chip} and exposes a bias-trim handle ---
+without an LDO or a second analog supply.
+
+\paragraph{On-chip supply derivation.} The $1.2$V rail is made with a series poly
+dropper \texttt{R\_B} ($\approx264\,\Omega$, \texttt{res\_high\_po\_5p73}) that drops
+the full $\sim2.28$mA tail current from $1.8$V to $1.2$V, while the tail mirror is
+re-referenced to the stiff $1.8$V rail through \texttt{R\_bias}
+($\approx2.0\,\mathrm{k}\Omega$, \texttt{res\_high\_po\_2p85}) so the bias is decoupled
+from the dropped node. Because the $0.6$V drop is set by the \emph{ratio} of two
+same-material poly resistors, it tracks over process rather than tracking an absolute
+resistance. A trim pin \texttt{i\_trim} injects current at the mirror node
+\texttt{nbias} ($\approx0.7$mV/$\mu$A on $V_{DD}$, $\pm150\,\mu$A range) to null the
+residual corner spread, and each input carries a $10\,\mathrm{k}\Omega$ series poly
+resistor (\texttt{res\_xhigh\_po\_0p69}) for bench-probe isolation. The core variant
+used here, \texttt{bomu\_tt}, is the signed-off cell with its internal reference
+$R_{ref}$ removed and \texttt{nbias} brought out as a port. The top-level arrangement
+is shown in Figure~\ref{fig:tt_top}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=13cm]{Figures/bomu_tt_arrangement_y.png}
+\caption{Arrangement-Y top-level schematic for the \texttt{ttsky26e} tile: the on-chip
+$1.8\!\rightarrow\!1.2$V dropper \texttt{R\_B} ($264.8\,\Omega$), the $1.8$V-referenced
+tail-mirror reference \texttt{R\_bias} ($2.006\,\mathrm{k}\Omega$), and the
+$10\,\mathrm{k}\Omega$ input-isolation resistors (\texttt{RINP}/\texttt{RINN}) around the
+\texttt{bomu} core.}
+\label{fig:tt_top}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=11cm]{Figures/bomu_tt_tile_layout.png}
+\caption{The integrated \texttt{tt\_um\_bomu\_mthanson1} tile in \texttt{magic}: the
+\texttt{bomu\_tt} core (centre) inside its guard ring, with the
+$1.8\!\rightarrow\!1.2$V dropper \texttt{R\_B} (upper right), the mirror reference
+\texttt{R\_bias} (bottom), and the $10\,\mathrm{k}\Omega$ input-isolation resistors
+\texttt{R\_in} (left); the met4 \texttt{VGND}/\texttt{VPWR} rails route out to the
+\texttt{ua[*]} analog pins along the bottom edge.}
+\label{fig:tt_layout}
+\end{figure}
+
+\paragraph{Tile, sign-off and silicon-ready result.} The block is placed in a
+$1\times2$ analog tile, \texttt{tt\_um\_bomu\_mthanson1}
+(Figure~\ref{fig:tt_layout}), with five analog pins:
+\texttt{ua[0]}$=$\texttt{voutn}, \texttt{ua[1]}$=$\texttt{voutp},
+\texttt{ua[2]}$=$\texttt{i\_trim}, \texttt{ua[3]}$=$\texttt{vinn}, and
+\texttt{ua[4]}$=$\texttt{vinp}. The tile is DRC-clean on both the \texttt{magic} and
+\texttt{klayout sky130A\_mr} decks, passes the TinyTapeout precheck, and \texttt{netgen}
+LVS of the tile matches uniquely. A full $R{+}C$ parasitic-extracted AC re-simulation of
+the integrated subcell, biased through the real \texttt{R\_B}/\texttt{R\_bias} network,
+reproduces the targets with margin (Table~\ref{tab:tt_pex}): the layout parasitics leave
+both the gain and bandwidth specs met. The tile was submitted for fabrication on the
+\texttt{ttsky26e} shuttle.
+
+\begin{table}[H]
+    \centering
+    \caption{Integrated subcell on the \texttt{ttsky26e} tile: parasitic-extracted
+    (RCX, full $R+C$) AC re-sim with the on-chip \texttt{R\_B}/\texttt{R\_bias} supply,
+    \texttt{tt} corner, $27^{\circ}$C. Both targets met with parasitics.}
+    \label{tab:tt_pex}
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Quantity} & \textbf{Target} & \textbf{Post-layout (RCX)} & \textbf{Unit} \\ \hline
+        Differential gain $A_{v0}$ & $\ge10$  & $10.27$ & dB \\ \hline
+        Bandwidth $f_{-3dB}$       & $\ge150$ & $163$   & MHz \\ \hline
+    \end{tabular}
+\end{table}
+
 \section{Status and Next Steps}
 \label{sec:status}
 The sign-off cockpit for the adopted $W=80\mu m$ design --- the block intended for
