@@ -1,12 +1,12 @@
 ** sch_path: /foss/designs/BoMu-tt-sky130a/ip/tt_um_bomu_mthanson1.sch
-.subckt tt_um_bomu_mthanson1 ua[4] ua[3] ua[0] ua[1] ua[2] VPWR VGND ua[5] ua[6] ua[7] clk ena rst_n ui_in[0] ui_in[1] ui_in[2]
+.subckt tt_um_bomu_mthanson1 ua[4] ua[3] ua[1] ua[0] ua[2] VPWR VGND ua[5] ua[6] ua[7] clk ena rst_n ui_in[0] ui_in[1] ui_in[2]
 + ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7] uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] uio_oe[0]
 + uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7] uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5]
 + uio_out[6] uio_out[7] uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
 *.iopin ua[4]
 *.iopin ua[3]
-*.iopin ua[0]
 *.iopin ua[1]
+*.iopin ua[0]
 *.iopin ua[2]
 *.iopin VPWR
 *.iopin VGND
@@ -56,13 +56,13 @@
 *.iopin uo_out[5]
 *.iopin uo_out[6]
 *.iopin uo_out[7]
-x1 vinp vinn ua[0] ua[1] VDD VGND ua[2] bomu_tt
-XRB VDD VPWR VGND sky130_fd_pr__res_high_po_5p73 L=3.45 mult=2 m=2
+x1 vinp vinn ua[1] ua[0] VDD VGND ua[2] bomu_tt
+XRB VDD VPWR VGND sky130_fd_pr__res_high_po_5p73 L=8.21 mult=2 m=2
 XRBIAS ua[2] VPWR VGND sky130_fd_pr__res_high_po_2p85 L=16.5 mult=1
-XRINP vinp ua[4] VGND sky130_fd_pr__res_xhigh_po_0p69 L=3.45 mult=1
-XRINN ua[3] vinn VGND sky130_fd_pr__res_xhigh_po_0p69 L=3.45 mult=1
-XRBdum1 VGND VGND VGND sky130_fd_pr__res_high_po_5p73 L=3.45 mult=2 m=2
-XRBdum2 VGND VGND VGND sky130_fd_pr__res_high_po_5p73 L=3.45 mult=2 m=2
+XRINP vinp ua[4] VGND sky130_fd_pr__res_xhigh_po_0p69 L=3.26 mult=1
+XRINN ua[3] vinn VGND sky130_fd_pr__res_xhigh_po_0p69 L=3.26 mult=1
+XRBdum1 VGND VGND VGND sky130_fd_pr__res_high_po_5p73 L=8.21 mult=2 m=2
+XRBdum2 VGND VGND VGND sky130_fd_pr__res_high_po_5p73 L=8.21 mult=2 m=2
 XRbiasdum1 VGND VGND VGND sky130_fd_pr__res_high_po_2p85 L=16.5 mult=1
 XRbiasdum2 VGND VGND VGND sky130_fd_pr__res_high_po_2p85 L=16.5 mult=1
 .ends

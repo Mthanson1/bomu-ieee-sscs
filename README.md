@@ -22,17 +22,24 @@ The full design writeup is in [`docs/main.pdf`](docs/main.pdf).
 
 The 10 dB / 150 MHz spec sits right on the single-stage gain–bandwidth wall
 $g_m/(2\pi C_L)$, so meeting it is a power (transconductance) problem. The adopted
-design ($W=80\mu m$, $R_D=212\Omega$) is the point the $g_m/I_D$ sizing flow
-produces directly, signed off at the SKY130A `tt` corner (1.20 V, 27 °C). The block
+design ($W=80\mu m$) is the point the $g_m/I_D$ sizing flow produces directly,
+signed off at the SKY130A `tt` corner (1.20 V, 27 °C). The $212\,\Omega$ figure is
+the small-signal $R_D$ *target* from the bandwidth equation
+$R_D=1/(2\pi f_{-3\mathrm{dB}}C_L)$; the *realized* drain load is
+$2\times$`res_high_po_5p73` at $L=3.17\,\mu m$, which extracts to $\approx245\,\Omega$
+(length nudged up from the pure target to recover gain margin). The block
 is laid out **LVS/DRC-clean**, and the parasitic-extracted (RCX) netlist *meets both
 specs with parasitics*: post-layout $A_{v0}$ = **10.19 dB** and $f_{-3\mathrm{dB}}$ =
 **164.1 MHz** (schematic 10.1 dB / 168 MHz). Large-signal THD is 0.61 % (H3-dominant),
 offset $\sigma\approx2.8mV$ ($3\sigma\approx8.3mV$, native sky130A mismatch MC),
 CMRR $\approx$ 67 dB, PSRR $\approx$ 53 dB, input-referred noise $\approx$ 93 µV$_{rms}$.
 
-A more conservative $W=320\mu m$ variant (retained as an alternate cell) trades
-~4× the area and power for full-PVT robustness: it passes **61/63** PVT corners
-open-loop and **21/21** under a regulated 1.20 V rail.
+A more conservative $W=320\mu m$ operating point trades ~4× the area and power for
+full-PVT robustness: it passes **61/63** PVT corners open-loop and **21/21** under a
+regulated 1.20 V rail. This point is characterized by the `sim/corners.py` width
+sweep; an early floorplan (`layout/bomu_W320.mag`) is kept for reference only — it is
+**not** carried through LVS/DRC/GDS sign-off (the signed-off cell is the $W=80\mu m$
+`bomu`).
 
 ## Repository layout
 

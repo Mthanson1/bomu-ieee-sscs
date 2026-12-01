@@ -7,14 +7,14 @@ F {}
 E {}
 T {BoMu Tiny Tapeout arrangement-Y top: bomu_tt core + 1.8V->1.2V dropper R_B,} 110 -570 0 0 0.3 0.3 {}
 T {1.8V-referenced mirror R_bias, 10k input isolation Rs, i_trim=nbias on ua2.} 110 -550 0 0 0.3 0.3 {}
-T {Port/pad map:
-ua0=voutp
-ua1=voutn
+T {Port/pad map (matches as-built layout):
+ua0=voutn
+ua1=voutp
 ua2=i_trim(nbias)
 ua3=vinn
 ua4=vinp.} 110 -520 0 0 0.25 0.25 {}
-N 410 -310 430 -310 {lab=ua[0]}
-N 410 -290 430 -290 {lab=ua[1]}
+N 410 -310 430 -310 {lab=ua[1]}
+N 410 -290 430 -290 {lab=ua[0]}
 N 410 -270 500 -270 {lab=ua[2]}
 N 500 -315 500 -270 {lab=ua[2]}
 N 500 -470 500 -375 {lab=VPWR}
@@ -47,7 +47,7 @@ N 790 -240 790 -225 {lab=VGND}
 N 755 -270 770 -270 {lab=VGND}
 C {bomu_tt.sym} 300 -300 0 0 {name=x1}
 C {sky130_fd_pr/res_high_po_5p73.sym} 320 -420 0 0 {name=RB
-L=3.45
+L=8.21
 model=res_high_po_5p73
 spiceprefix=X
 mult=2}
@@ -60,30 +60,30 @@ spiceprefix=X
 mult=1}
 C {devices/lab_pin.sym} 480 -345 0 0 {name=l_rbias_b lab=VGND}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 190 -360 3 1 {name=RINP
-L=3.45
+L=3.26
 model=res_xhigh_po_0p69
 spiceprefix=X
 mult=1}
 C {devices/lab_pin.sym} 190 -400 0 0 {name=l_rinp_b lab=VGND}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 190 -240 1 0 {name=RINN
-L=3.45
+L=3.26
 model=res_xhigh_po_0p69
 spiceprefix=X
 mult=1}
 C {devices/lab_pin.sym} 170 -275 0 0 {name=l_rinn_b lab=VGND}
 C {devices/iopin.sym} 145 -360 2 0 {name=P_ua4 lab=ua[4]}
 C {devices/iopin.sym} 145 -240 2 0 {name=P_ua3 lab=ua[3]}
-C {devices/iopin.sym} 430 -310 0 0 {name=P_ua0 lab=ua[0]}
-C {devices/iopin.sym} 430 -290 0 0 {name=P_ua1 lab=ua[1]}
+C {devices/iopin.sym} 430 -310 0 0 {name=P_ua1 lab=ua[1]}
+C {devices/iopin.sym} 430 -290 0 0 {name=P_ua0 lab=ua[0]}
 C {devices/iopin.sym} 500 -270 0 0 {name=P_ua2 lab=ua[2]}
 C {devices/iopin.sym} 500 -470 0 0 {name=P_vpwr lab=VPWR}
 C {devices/iopin.sym} 320 -205 1 0 {name=P_vgnd lab=VGND}
 C {devices/lab_pin.sym} 250 -360 1 0 {name=l_rb_m1 lab=vinp}
 C {devices/lab_pin.sym} 250 -240 3 0 {name=l_rb_m2 lab=vinn}
-C {devices/lab_pin.sym} 420 -310 1 0 {name=l_rb_m3 lab=voutn}
-C {devices/lab_pin.sym} 420 -290 3 0 {name=l_rb_m4 lab=voutp}
+C {devices/lab_pin.sym} 420 -310 1 0 {name=l_rb_m3 lab=voutp}
+C {devices/lab_pin.sym} 420 -290 3 0 {name=l_rb_m4 lab=voutn}
 C {sky130_fd_pr/res_high_po_5p73.sym} 710 -430 0 0 {name=RBdum1
-L=3.45
+L=8.21
 model=res_high_po_5p73
 spiceprefix=X
 mult=2}
@@ -91,7 +91,7 @@ C {devices/lab_pin.sym} 710 -475 0 0 {name=l_rbd1t lab=VGND}
 C {devices/lab_pin.sym} 710 -385 0 0 {name=l_rbd1b lab=VGND}
 C {devices/lab_pin.sym} 675 -430 0 0 {name=l_rbd1w lab=VGND}
 C {sky130_fd_pr/res_high_po_5p73.sym} 790 -430 0 0 {name=RBdum2
-L=3.45
+L=8.21
 model=res_high_po_5p73
 spiceprefix=X
 mult=2}

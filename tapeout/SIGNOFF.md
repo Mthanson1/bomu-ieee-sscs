@@ -63,7 +63,7 @@ fallback. The two differ by exactly that one controlled change (confirmed by LVS
 - **DRC (KLayout sky130A_mr, feol+beol+offgrid+floating_met):** CLEAN: 0 violations.
 - **LVS (vs `ip/bomu_tt.sch`):** `Circuits match uniquely.`
 - **PEX AC @ nominal (Itail = 2.28 mA, VDD = 1.20 V):** A_v0 = 10.27 dB, f-3dB = 163.3 MHz
-  -- equivalent to signed-off `bomu` (10.15 dB / 155.5 MHz); removing Rref did not alter the
+  -- equivalent to signed-off `bomu` (RCX 10.19 dB / 164.1 MHz); removing Rref did not alter the
   amplifier. Both exceed the 10 dB / 150 MHz targets.
 
 ## GDS checksum

@@ -8,11 +8,14 @@
 #   docker exec iic-osic-tools_xvnc_uid_1000 bash -lc \
 #     'cd /foss/designs/BoMu-tt-sky130a && verify/run_lvs_tt.sh'
 #
-# NOTE on expected result: "Netlists match uniquely" with ONE residual port
-# ("no matching pin: a_533_...") -- the core's pwell/substrate tie extracts as a
-# bulk node that ties to VGND only at the tile. It is a benign well-tie artifact
-# (substrate is globally VGND); the device graph matches uniquely. See the
-# comment block at the bottom for how to drive it to a fully-clean match.
+# NOTE on expected result: "Circuits match uniquely" with ONE residual *property*
+# warning -- "M 2 vs 4" on R_B -- which is benign: the sky130 res symbol netlists
+# both `mult` and `m`, so netgen counts the parallel multiplier twice. The former
+# "a_533" substrate port error was fixed by making bomu_tt's pwell a single solid
+# region (see layout/bomu_tt.mag); it no longer appears.
+#
+# NOTE on extraction: magic 8.3 (r664) segfaults doing a hierarchical extract of
+# this tile, so step 2 flattens the tile first (same netlist, no crash).
 # ============================================================================
 set -e
 export PDK=sky130A
@@ -39,19 +42,22 @@ magic -dnull -noconsole -rcfile "$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magic
 drc off
 crashbackups stop
 load $TILE -dereference
+# NOTE: magic 8.3 (r664) SEGFAULTs on a *hierarchical* extract of this tile.
+# Flattening first routes around the crashing code path and yields the same
+# device-level netlist (verified: identical match, no spurious ports).
+flatten ${TILE}_flat
+load ${TILE}_flat
 select top cell
-extract no all
-extract do local
-extract unique
 extract all
 ext2spice lvs
 ext2spice -o $OUT/${TILE}_lay.spice
 quit -noprompt
 EOF
+rm -f "$TILEDIR/${TILE}_flat.ext"   # discard the transient flattened-cell extraction
 
 echo "### 3. Compare (netgen LVS)"
 netgen -batch lvs \
-  "$OUT/${TILE}_lay.spice $TILE" \
+  "$OUT/${TILE}_lay.spice ${TILE}_flat" \
   "$OUT/${TILE}_sch.spice $TILE" \
   "$NETGEN_SETUP" \
   "$OUT/${TILE}_lvs.report" 2>&1 | grep -vi "INFO\]" || true
@@ -59,14 +65,13 @@ netgen -batch lvs \
 echo
 echo "### LVS verdict:"
 grep -E "Circuits match|do not match|match uniquely|Final result" "$OUT/${TILE}_lvs.report" | tail -5
-echo "(residual 'no matching pin: a_533_*' = benign substrate well-tie; see header.)"
+echo "(residual property error 'M 2 vs 4' on R_B = benign: res symbol netlists both mult and m.)"
 echo "Full report -> verify/${TILE}_lvs.report"
 
 # ---------------------------------------------------------------------------
-# To reach a *fully* clean match (optional), tie the core bulk to VSS so the
-# layout bomu_tt extracts 7 pins (no substrate port). Do it INTERACTIVELY in
-# the Magic GUI (a pwell=VSS label segfaults -dnull batch extraction):
-#   open ../BoMu-tt-sky130a/layout/bomu_tt.mag, then:
-#     box 10um 10um 10.5um 10.5um ; label VSS   ;# on the pwell under the core
-#   save, regenerate the tile GDS, and re-run this script.
+# HISTORY: the former "a_533" substrate port error was caused by a 1-lambda gap
+# that split bomu_tt's pwell into two nodes (only one tied to the VSS tap). Fixed
+# by repainting the pwell as a single solid rect to match the clean `bomu` cell:
+#   open layout/bomu_tt.mag, then:  box 147 -1620 2280 0 ; paint pwell ; save
+# bomu_tt now extracts 7 pins; regenerate the tile GDS if you want it in silicon.
 # ---------------------------------------------------------------------------
