@@ -1,0 +1,46 @@
+* PEX AC re-sim of bomu_tt (Rref removed, nbias exposed) -- confirm gain/BW unchanged.
+* Mirrors sim/tb_ac.spice drive + meas, but on the extracted layout netlist and with
+* nbias biased the arrangement-Y way (R_bias 2k from 1.8 V). VDD held stiff at 1.2 V to
+* isolate the core response (the R_B dropper is a differential virtual ground -> no gain effect).
+* Signed-off reference (schematic tt nominal): A_v0 = 10.15 dB, f-3dB = 155.5 MHz.
+.lib $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include bomu_tt_rcx.spice
+
+.param VDD=1.2
+.param VSC=0.90        ; arrangement-Y design input common-mode (tb_supply), NOT tb_ac's 1.052
+.param VPWR=1.8
+
+* Real arrangement-Y supply/bias: VDD from 1.8 V via the R_B dropper, mirror referenced
+* to 1.8 V via R_bias=2k. Self-solves to VDD~1.2 V, Itail~2.28 mA at CM=0.90.
+Vpwr  vpwr  0 {VPWR}
+Vmeas vpwr  vdtop 0     ; 0V ammeter in R_B branch -> I(Vmeas) = Itail
+RB    vdtop vdd  263    ; dropper (ideal 263 == split mult=2)
+Rbias vpwr  nbias 2k    ; mirror reference from 1.8 V
+Vsc   vcm   0 dc {VSC}
+
+* floating differential drive +/-0.5 (diff input = 1.0 -> |v_od| is gain in V/V), 100 ohm series
+Vdp gp vcm dc 0 ac  0.5
+Vdn gn vcm dc 0 ac -0.5
+Rsp gp vinp 100
+Rsn gn vinn 100
+
+* DUT: bomu_tt ports (from rcx) = vinp vinn voutn voutp VDD VSS nbias
+Xdut vinp vinn voutn voutp vdd 0 nbias bomu_tt
+CLp voutp 0 5p
+CLn voutn 0 5p
+
+.control
+op
+let itail = i(Vmeas)
+echo "Itail (A):" ; print itail
+echo "VDD (V):"   ; print v(vdd)
+ac dec 100 1k 10G
+let vod_db = db(v(voutp) - v(voutn))
+meas ac a0_db find vod_db at=1k
+let  targ  = a0_db - 3
+meas ac f3db when vod_db=targ fall=1
+echo "--- bomu_tt PEX AC, real arrangement-Y bias, CM=0.90 (ref: 10.15dB / 155.5MHz) ---"
+print a0_db
+print f3db
+.endc
+.end

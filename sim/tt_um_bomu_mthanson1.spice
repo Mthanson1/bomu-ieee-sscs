@@ -1,0 +1,51 @@
+* tt_um_bomu_mthanson1.spice -- GOLDEN arrangement-Y top netlist (LVS reference / spec)
+* Tiny Tapeout analog macro: signed-off bomu core (bias Rref removed -> bomu_tt) wrapped with
+*   - R_B  series dropper                1.8 V VPWR -> 1.2 V VDD           res_high_po_5p73 L=3.45
+*   - R_bias mirror reference from 1.8 V  VPWR -> nbias                     res_high_po_2p85 L=16.5
+*   - 2x 10k series input resistors       ua[0]->vinp, ua[1]->vinn          res_xhigh_po_0p69 (L TBD ~5u)
+*   - i_trim pad                          ua[4] == nbias (bias-current trim injection)
+* Port map: ua[0]=vinp ua[1]=vinn ua[2]=voutp ua[3]=voutn ua[4]=i_trim(nbias); VPWR=1.8 VGND=0
+* Verified op (tt/27C): VDD~1.20V, Itail~2.28mA, Vout,cm~0.92V  (see tb_supply.spice).
+*
+* NOTE: this mirrors ip/bomu_tt.sch + ip/tt_um_bomu_mthanson1.sch. The bias network (M3/M4)
+* lives INSIDE bomu_tt; only Rref was removed and nbias exposed. For a flat sanity run this
+* deck inlines the core devices (so it is self-contained without the xschem netlist).
+
+.subckt tt_um_bomu_mthanson1 ua0 ua1 ua2 ua3 ua4 VPWR VGND
+* --- supply + bias generation (wrapper) ---
+XRB   VPWR vdd  VGND sky130_fd_pr__res_high_po_5p73 L=3.45 mult=1
+XRBIAS VPWR nbias VGND sky130_fd_pr__res_high_po_2p85 L=16.5 mult=1
+* --- 10k series input isolation resistors (bench test) ---
+XRINP ua0 vinp VGND sky130_fd_pr__res_xhigh_po_0p69 L=5 mult=1
+XRINN ua1 vinn VGND sky130_fd_pr__res_xhigh_po_0p69 L=5 mult=1
+* --- i_trim pad tied to the bias node ---
+Vtie ua4 nbias 0
+* --- signed-off core (bomu_tt: Rref removed, nbias exposed) ---
+XRD1 ua3 vdd VGND sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+XRD2 ua2 vdd VGND sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+XM1  ua3 vinp vtail VGND sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+XM2  ua2 vinn vtail VGND sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+XM4  nbias nbias VGND VGND sky130_fd_pr__nfet_01v8 L=0.5 W=10 nf=1
+XM3  vtail nbias VGND VGND sky130_fd_pr__nfet_01v8 L=0.5 W=80 nf=8
+.ends
+
+* ===================== self-test harness =====================
+.lib $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+Vpwr VPWR 0 1.8
+Vgnd VGND 0 0
+Vcm  vcm  0 0.90
+Vdp  ua0  vcm 0 ac  0.5
+Vdn  ua1  vcm 0 ac -0.5
+Itrim ua4 0 dc 0
+CLp  ua2 0 5p
+CLn  ua3 0 5p
+X1 ua0 ua1 ua2 ua3 ua4 VPWR VGND tt_um_bomu_mthanson1
+
+.control
+op
+let voutcm = (v(ua2)+v(ua3))/2
+echo "TOP VDD=$&v(x1.vdd) Itail=... nbias=$&v(ua4) Voutcm=$&voutcm"
+print v(x1.vdd) v(x1.vtail) v(ua4) voutcm
+.endc
+.end

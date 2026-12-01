@@ -1,0 +1,45 @@
+* tb_supply_corners.spice -- arrangement-Y supply/bias corner + trim-authority check
+* Ideal-R value-found point: RB=263, Rbias=2.0k  -> VDD~1.2V, Itail~2.28mA (tt,27C)
+* Corner token CORNER is substituted by the driver script (tt/ss/ff/sf/fs).
+.lib $PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice CORNER
+.temp TEMPC
+
+.param VPWR = 1.8
+.param RB   = 263
+.param VICM = 0.90
+
+Vpwr VPWR 0 {VPWR}
+Vcm  vcm  0 {VICM}
+Vdp  pip  vcm 0 ac  0.5
+Vdn  pin  vcm 0 ac -0.5
+Rinp pip vinp 10k
+Rinn pin vinn 10k
+
+Vmeas VPWR vdtop 0
+RBdrop vdtop vdd {RB}
+
+XRD1 voutn vdd 0 sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+XRD2 voutp vdd 0 sky130_fd_pr__res_high_po_5p73 L=3.17 mult=1
+XM1 voutn vinp vtail 0 sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+XM2 voutp vinn vtail 0 sky130_fd_pr__nfet_01v8_lvt L=0.15 W=80 nf=8
+
+Rbias VPWR nbias 2.0k
+XM4  nbias nbias 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=10 nf=1
+XM3  vtail nbias 0 0 sky130_fd_pr__nfet_01v8 L=0.5 W=80 nf=8
+Itrim nbias 0 dc 0
+
+CLp voutp 0 5p
+CLn voutn 0 5p
+
+.control
+op
+let itail  = i(vmeas)
+let voutcm = (v(voutp)+v(voutn))/2
+echo "CORNER TEMPC  VDD=$&v(vdd)  Itail_mA=$&itail  Voutcm=$&voutcm  nbias=$&v(nbias)"
+* trim authority: VDD vs injected nbias current +/-60uA
+dc Itrim -60u 60u 20u
+let itrim_vdd_lo = vdd[0]
+let itrim_vdd_hi = vdd[length(vdd)-1]
+echo "   trim -60u..+60u: VDD $&itrim_vdd_lo .. $&itrim_vdd_hi"
+.endc
+.end
