@@ -21,12 +21,18 @@ The full design writeup is in [`docs/main.pdf`](docs/main.pdf).
 ## Key result
 
 The 10 dB / 150 MHz spec sits right on the single-stage gain–bandwidth wall
-$g_m/(2\pi C_L)$, so meeting it is a power (transconductance) problem. The signed-off point ($W=320\mu m$, $R_D=193\Omega$) passes **61/63**
-PVT corners open-loop and **21/21** under a regulated 1.20 V rail. The block is
-laid out **LVS/DRC-clean**, and the parasitic-extracted (RCX) netlist reproduces
-the verdict at a uniform ~3.7 % bandwidth / ~0 dB gain penalty. Large-signal THD
-is 0.53 % (H3-dominant), offset $\sigma\approx0.88mV$, CMRR $\approx$ 86 dB,
-PSRR $\approx$ 70 dB, input-referred noise $\approx$ 47.9 µV$_{rms}$.
+$g_m/(2\pi C_L)$, so meeting it is a power (transconductance) problem. The adopted
+design ($W=80\mu m$, $R_D=212\Omega$) is the point the $g_m/I_D$ sizing flow
+produces directly, signed off at the SKY130A `tt` corner (1.20 V, 27 °C). The block
+is laid out **LVS/DRC-clean**, and the parasitic-extracted (RCX) netlist *meets both
+specs with parasitics*: post-layout $A_{v0}$ = **10.19 dB** and $f_{-3\mathrm{dB}}$ =
+**164.1 MHz** (schematic 10.1 dB / 168 MHz). Large-signal THD is 0.61 % (H3-dominant),
+offset $\sigma\approx2.8mV$ ($3\sigma\approx8.3mV$, native sky130A mismatch MC),
+CMRR $\approx$ 67 dB, PSRR $\approx$ 53 dB, input-referred noise $\approx$ 93 µV$_{rms}$.
+
+A more conservative $W=320\mu m$ variant (retained as an alternate cell) trades
+~4× the area and power for full-PVT robustness: it passes **61/63** PVT corners
+open-loop and **21/21** under a regulated 1.20 V rail.
 
 ## Repository layout
 
@@ -68,7 +74,7 @@ Sizing and PVT scripts run standalone with ngspice, e.g. `python sim/corners.py 
 
 ## Status
 
-Signed off on 2026-08-25 (see [`tapeout/SIGNOFF.md`](tapeout/SIGNOFF.md)):
+Signed off on 2026-10-28 (see [`tapeout/SIGNOFF.md`](tapeout/SIGNOFF.md)):
 LVS *circuits match uniquely*, DRC clean (Magic + KLayout `sky130A_mr`).
 
 ## Tiny Tapeout tapeout (ttsky26e)
